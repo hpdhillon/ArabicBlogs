@@ -1,0 +1,25 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-(--color-border) bg-(--color-surface-raised) mt-auto">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <div class="text-center space-y-4">
+      <p class="text-sm text-(--color-text-secondary) leading-relaxed max-w-2xl mx-auto">
+        <strong>إفصاح:</strong> قد تحتوي بعض الروابط في هذا الموقع على روابط تسويق بالعمولة.
+        إذا قمت بالشراء من خلال هذه الروابط، قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك.
+        هذا يساعدنا في استمرار تقديم المحتوى المجاني.
+      </p>
+
+      <div class="flex items-center justify-center gap-4 text-sm text-(--color-text-secondary)">
+        <a href="/" class="hover:text-(--color-accent) transition-colors">الرئيسية</a>
+        <span>·</span>
+        <a href="/about" class="hover:text-(--color-accent) transition-colors">من أنا</a>
+      </div>
+
+      <p class="text-xs text-(--color-text-secondary)">
+        &copy; {currentYear} مدونة الظل. جميع الحقوق محفوظة.
+      </p>
+    </div>
+  </div>
+</footer>

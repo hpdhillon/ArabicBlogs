@@ -1,0 +1,24 @@
+---
+interface Props {
+  category: string;
+}
+
+const { category } = Astro.props;
+
+const categoryConfig: Record<string, { label: string; color: string }> = {
+  streamers: { label: 'ستريمرز', color: 'var(--color-category-streamers)' },
+  sports: { label: 'رياضة', color: 'var(--color-category-sports)' },
+  'self-improvement': { label: 'تطوير الذات', color: 'var(--color-category-self-improvement)' },
+  'tech-life': { label: 'حياة التقنية', color: 'var(--color-category-tech-life)' },
+};
+
+const config = categoryConfig[category] ?? { label: category, color: 'var(--color-accent)' };
+---
+
+<a
+  href={`/category/${category}`}
+  class="inline-block text-xs font-medium px-2.5 py-1 rounded-full transition-opacity hover:opacity-80"
+  style={`background-color: ${config.color}20; color: ${config.color}; border: 1px solid ${config.color}40;`}
+>
+  {config.label}
+</a>

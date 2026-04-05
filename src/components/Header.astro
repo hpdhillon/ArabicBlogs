@@ -1,0 +1,76 @@
+---
+const navLinks = [
+  { href: '/', label: 'الرئيسية' },
+  { href: '/category/streamers', label: 'ستريمرز' },
+  { href: '/category/sports', label: 'رياضة' },
+  { href: '/category/self-improvement', label: 'تطوير الذات' },
+  { href: '/category/tech-life', label: 'حياة التقنية' },
+  { href: '/about', label: 'من أنا' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="border-b border-(--color-border) bg-(--color-surface-raised)">
+  <nav class="max-w-4xl mx-auto px-4 sm:px-6 py-4">
+    <div class="flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-(--color-accent) hover:text-(--color-accent-hover) transition-colors">
+        مدونة الظل
+      </a>
+
+      <button
+        id="menu-toggle"
+        class="sm:hidden p-2 text-(--color-text-secondary) hover:text-(--color-text-primary)"
+        aria-label="القائمة"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <ul class="hidden sm:flex items-center gap-6 text-sm">
+        {navLinks.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class:list={[
+                'transition-colors hover:text-(--color-accent)',
+                currentPath === href ? 'text-(--color-accent) font-medium' : 'text-(--color-text-secondary)',
+              ]}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <ul
+      id="mobile-menu"
+      class="hidden flex-col gap-3 pt-4 mt-4 border-t border-(--color-border) sm:!hidden text-sm"
+    >
+      {navLinks.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class:list={[
+              'block py-1 transition-colors hover:text-(--color-accent)',
+              currentPath === href ? 'text-(--color-accent) font-medium' : 'text-(--color-text-secondary)',
+            ]}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+    menu?.classList.toggle('flex');
+  });
+</script>

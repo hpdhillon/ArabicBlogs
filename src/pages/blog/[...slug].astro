@@ -1,0 +1,59 @@
+---
+import { getCollection, render } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BlogPost
+  title={post.data.title}
+  description={post.data.description}
+  date={post.data.date.toISOString()}
+  category={post.data.category}
+  tags={post.data.tags}
+  ogImage={post.data.ogImage}
+>
+  <Content />
+
+  {post.data.affiliateProducts.length > 0 && (
+    <aside class="mt-10 pt-8 border-t border-(--color-border)">
+      <h2 class="text-xl font-bold mb-4">المنتجات المذكورة</h2>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {post.data.affiliateProducts.map((product) => (
+          <a
+            href={product.url}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            class="flex items-center justify-between p-4 rounded-lg border border-(--color-border) bg-(--color-surface-overlay) hover:border-(--color-accent)/40 transition-colors"
+          >
+            <div>
+              <p class="font-medium text-sm">{product.name}</p>
+              <p class="text-xs text-(--color-text-secondary) mt-1">
+                {product.store === 'amazon-sa' && 'Amazon.sa'}
+                {product.store === 'amazon-ae' && 'Amazon.ae'}
+                {product.store === 'noon' && 'Noon'}
+                {product.store === 'iherb' && 'iHerb'}
+                {product.store === 'jarir' && 'Jarir'}
+                {product.store === 'other' && 'رابط خارجي'}
+                {product.price && ` · ${product.price}`}
+              </p>
+            </div>
+            <span class="text-(--color-accent) text-sm font-medium">شراء &larr;</span>
+          </a>
+        ))}
+      </div>
+      <p class="text-xs text-(--color-text-secondary) mt-3">
+        * الروابط أعلاه قد تكون روابط تسويق بالعمولة.
+      </p>
+    </aside>
+  )}
+</BlogPost>

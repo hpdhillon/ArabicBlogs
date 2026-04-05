@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --color-surface: #0f1117;
+  --color-surface-raised: #1a1c25;
+  --color-surface-overlay: #242633;
+  --color-border: #2e3040;
+  --color-text-primary: #e8e9ed;
+  --color-text-secondary: #9ca0b0;
+  --color-accent: #6c63ff;
+  --color-accent-hover: #7f78ff;
+  --color-category-streamers: #ff6b6b;
+  --color-category-sports: #51cf66;
+  --color-category-self-improvement: #ffd43b;
+  --color-category-tech-life: #339af0;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    line-height: 1.8;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: white;
+  }
+}

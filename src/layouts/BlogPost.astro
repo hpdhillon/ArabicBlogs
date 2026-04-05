@@ -1,0 +1,62 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import CategoryBadge from '../components/CategoryBadge.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  date: string;
+  category: string;
+  tags?: string[];
+  ogImage?: string;
+}
+
+const { title, description, date, category, tags = [], ogImage } = Astro.props;
+
+const formattedDate = new Date(date).toLocaleDateString('ar-SA', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage} articleDate={date}>
+  <article class="max-w-none">
+    <header class="mb-8 border-b border-(--color-border) pb-8">
+      <div class="flex items-center gap-3 mb-4">
+        <CategoryBadge category={category} />
+        <time datetime={date} class="text-sm text-(--color-text-secondary)">
+          {formattedDate}
+        </time>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
+        {title}
+      </h1>
+      <p class="text-lg text-(--color-text-secondary)">
+        {description}
+      </p>
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mt-4">
+          {tags.map((tag) => (
+            <span class="text-xs bg-(--color-surface-overlay) text-(--color-text-secondary) px-2 py-1 rounded">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="prose prose-invert prose-lg max-w-none
+      [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:mt-10 [&>h2]:mb-4
+      [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:mt-8 [&>h3]:mb-3
+      [&>p]:mb-5 [&>p]:leading-relaxed
+      [&>ul]:my-4 [&>ul]:pr-6 [&>ul>li]:mb-2
+      [&>ol]:my-4 [&>ol]:pr-6 [&>ol>li]:mb-2
+      [&>blockquote]:border-r-4 [&>blockquote]:border-(--color-accent) [&>blockquote]:pr-4 [&>blockquote]:my-6 [&>blockquote]:text-(--color-text-secondary)
+      [&>a]:text-(--color-accent) [&>a]:underline hover:[&>a]:text-(--color-accent-hover)
+      [&>img]:rounded-lg [&>img]:my-6
+      [&>pre]:bg-(--color-surface-overlay) [&>pre]:rounded-lg [&>pre]:p-4 [&>pre]:my-6 [&>pre]:overflow-x-auto">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
