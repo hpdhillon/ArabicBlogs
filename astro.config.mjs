@@ -4,10 +4,15 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
+import cloudflare from '@astrojs/cloudflare';
+
 export default defineConfig({
   site: 'https://your-blog.pages.dev',
+
   vite: {
     plugins: [tailwindcss()],
   },
+
   integrations: [mdx(), sitemap()],
+  adapter: cloudflare(),
 });
